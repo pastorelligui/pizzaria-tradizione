@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria Tradizione - A Verdadeira Pizza Italiana</title>
+    
+    <!-- Importação das Fontes (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Importação dos Ícones (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* ---------------------------------
+        Configurações Globais e Variáveis
+        ---------------------------------
+        */
+        :root {
+            /* Paleta de Cores */
+            --marrom-alaranjado: #d69735;
+            --marrom-terroso: #96753f;
+            --terracota: #c44b27;
+            --vermelho-vibrante: #e12301;
+            --vermelho-escuro: #840f0f;
+            --laranja-intenso: #ffac0e;
+            --amarelo-claro: #f1ddc4;
+            --amarelo-creme: #ecd7b3;
+            --amarelo-dourado: #f1c232;
+            --creme-fundo: #fdfaf5; /* Fundo principal levemente creme */
+            --texto-corpo: #4a4a4a;
+            
+            /* Tipografia */
+            --font-title: 'Playfair Display', serif;
+            --font-text: 'Lato', sans-serif;
+
+            /* Outros */
+            --header-height: 70px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-text);
+            background-color: var(--creme-fundo);
+            color: var(--texto-corpo);
+            line-height: 1.7;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-title);
+            color: var(--vermelho-escuro);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--vermelho-escuro);
+        }
+
+        section {
+            padding: 6rem 0 4rem;
+            /* Adiciona padding superior para compensar o header fixo */
+            padding-top: calc(var(--header-height) + 4rem);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ---------------------------------
+        Botão Padrão (WhatsApp)
+        ---------------------------------
+        */
+        .btn {
+            display: inline-block;
+            background-color: var(--vermelho-vibrante);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 2px solid var(--vermelho-vibrante);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--vermelho-escuro);
+            border-color: var(--vermelho-escuro);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Botão secundário (ex: no card) */
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--vermelho-vibrante);
+            font-size: 0.9rem;
+            padding: 0.6rem 1.2rem;
+        }
+         .btn-secondary:hover {
+            background-color: var(--vermelho-escuro);
+            color: white;
+            border-color: var(--vermelho-escuro);
+         }
+
+        /* ---------------------------------
+        Header e Navegação
+        ---------------------------------
+        */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(253, 250, 245, 0.9); /* Fundo creme com transparência */
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            max-width: 1300px; /* Um pouco mais largo para o logo */
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .nav-logo img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+        .nav-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--marrom-terroso);
+            font-weight: 700;
+            font-size: 1rem;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--vermelho-vibrante);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hamburger-btn {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--vermelho-escuro);
+        }
+
+        /* ---------------------------------
+        Seção Hero (#inicio)
+        ---------------------------------
+        */
+        #inicio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh;
+            padding-top: var(--header-height); /* Apenas para garantir */
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
+                        url('https://cdn.pixabay.com/photo/2017/12/10/14/47/pizza-3010062_1280.jpg') 
+                        no-repeat center center/cover;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content .btn {
+            font-size: 1.2rem;
+            padding: 1rem 2.5rem;
+        }
+
+        /* ---------------------------------
+        Seção Cardápio (#cardapio)
+        ---------------------------------
+        */
+        #cardapio {
+            background-color: #fff; /* Fundo branco para destacar os cards */
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background: var(--creme-fundo);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-card-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Faz o conteúdo crescer */
+        }
+
+        .menu-card-content h3 {
+            font-size: 1.8rem;
+            color: var(--vermelho-vibrante);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card-content .ingredients {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1rem;
+            flex-grow: 1; /* Empurra o preço para baixo */
+        }
+
+        .menu-card-content .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--marrom-terroso);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ---------------------------------
+        Seção Bebidas (#bebidas)
+        ---------------------------------
+        */
+        .drinks-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .drink-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .drink-item-info {
+            flex-basis: 50%;
+            flex-grow: 1;
+        }
+
+        .drink-item-info h3 {
+            font-size: 1.5rem;
+            color: var(--marrom-terroso);
+        }
+
+        .drink-item-info .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--terracota);
+        }
+        
+        .drink-item .btn {
+            flex-shrink: 0; /* Impede que o botão encolha */
+            margin-top: 1rem; /* Adiciona margem em mobile */
+        }
+
+        /* ---------------------------------
+        Seção Contato (#contato)
+        ---------------------------------
+        */
+        #contato {
+            background-color: var(--amarelo-creme);
+            text-align: center;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            text-align: left;
+            max-width: 1100px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .contact-info p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--marrom-terroso);
+        }
+        
+        .contact-info p strong {
+            color: var(--vermelho-escuro);
+        }
+
+        .map-embed {
+            width: 100%;
+            height: 350px;
+            border-radius: 12px;
+            border: 5px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            /* Usando um placeholder, substitua o src pelo seu iframe do Google Maps */
+            background: url('https://placehold.co/600x400/f1ddc4/840f0f?text=Mapa+da+Pizzaria+Aqui') no-repeat center center/cover;
+        }
+
+        #contato .btn {
+            font-size: 1.1rem;
+            padding: 0.9rem 2.2rem;
+        }
+
+        /* ---------------------------------
+        Rodapé (Footer)
+        ---------------------------------
+        */
+        .footer {
+            background: var(--marrom-terroso);
+            color: var(--amarelo-creme);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-logo img {
+            height: 50px;
+            /* Invertendo a cor da logo para ficar clara no fundo escuro */
+            filter: brightness(0) invert(1) opacity(0.8);
+        }
+
+        .footer p {
+            font-size: 0.9rem;
+            color: var(--amarelo-claro);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--amarelo-creme);
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ---------------------------------
+        Animação de Scroll (Fade-in)
+        ---------------------------------
+        */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.6s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* ---------------------------------
+        Responsividade (Mobile-first)
+        ---------------------------------
+        */
+
+        /* Tablet e Mobile */
+        @media (max-width: 900px) {
+            h2 {
+                font-size: 2.3rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .contact-info {
+                order: 2; /* Informações vêm depois do mapa */
+            }
+            .map-embed {
+                order: 1;
+            }
+        }
+
+        /* Apenas Mobile */
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 60px; /* Header menor no mobile */
+            }
+            
+            section {
+                 padding-top: calc(var(--header-height) + 3rem);
+            }
+
+            .hamburger-btn {
+                display: block;
+                z-index: 1001; /* Acima do menu */
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--creme-fundo);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                
+                /* Animação do menu */
+                transform: translateX(100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: transform 0.4s ease, opacity 0.4s ease, visibility 0.4s;
+            }
+
+            .nav-links.is-active {
+                transform: translateX(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+                color: var(--vermelho-escuro);
+            }
+
+            .nav-logo img {
+                height: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-content .btn {
+                font-size: 1rem;
+                padding: 0.8rem 1.8rem;
+            }
+
+            .menu-grid {
+                 grid-template-columns: 1fr; /* Coluna única */
+            }
+            
+            .drink-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .drink-item .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ======================= HEADER ======================= -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#inicio" class="nav-logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" 
+                     alt="Logo Pizzaria Tradizione"
+                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/f1ddc4/840f0f?text=Logo';">
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio" class="nav-link">Início</a></li>
+                <li><a href="#cardapio" class="nav-link">Cardápio</a></li>
+                <li><a href="#bebidas" class="nav-link">Bebidas</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+            </ul>
+
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menu">
+                <i class="ph ph-list"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ======================= HERO ======================= -->
+        <section id="inicio">
+            <div class="hero-content fade-in">
+                <h1>A verdadeira pizza italiana, feita com amor e ingredientes selecionados.</h1>
+                <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." 
+                   target="_blank" 
+                   class="btn">
+                   Fazer Pedido no WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <!-- ======================= CARDÁPIO DE PIZZAS ======================= -->
+        <section id="cardapio" class="container">
+            <h2 class="fade-in">Nosso Cardápio</h2>
+            
+            <div class="menu-grid">
+                <!-- Pizza 1: Margherita -->
+                <div class="menu-card fade-in" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Pizza Margherita" 
+                         class="menu-card-image"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x220/f1ddc4/840f0f?text=Margherita';">
+                    <div class="menu-card-content">
+                        <h3>Margherita</h3>
+                        <p class="ingredients">Molho de tomate fresco, mussarela de búfala, manjericão e azeite extra-virgem.</p>
+                        <p class="price">R$ 39,90</p>
+                        <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20uma%20Pizza%20Margherita." 
+                           target="_blank" 
+                           class="btn btn-secondary">
+                           Pedir no WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pizza 2: Calabresa -->
+                <div class="menu-card fade-in" style="transition-delay: 200ms;">
+                    <img src="https://cdn.pixabay.com/photo/2017/06/17/15/06/pan-pizza-2412474_1280.jpg" 
+                         alt="Pizza de Calabresa" 
+                         class="menu-card-image"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x220/f1ddc4/840f0f?text=Calabresa';">
+                    <div class="menu-card-content">
+                        <h3>Calabresa Artesanal</h3>
+                        <p class="ingredients">Calabresa curada artesanalmente, fatias de cebola roxa e orégano fresco.</p>
+                        <p class="price">R$ 42,00</p>
+                        <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20uma%20Pizza%20Calabresa%20Artesanal." 
+                           target="_blank" 
+                           class="btn btn-secondary">
+                           Pedir no WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pizza 3: Quatro Queijos -->
+                <div class="menu-card fade-in" style="transition-delay: 300ms;">
+                    <img src="https://cdn.pixabay.com/photo/2017/08/15/20/04/wood-fired-pizzas-2645327_1280.jpg" 
+                         alt="Pizza Quatro Queijos" 
+                         class="menu-card-image"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x220/f1ddc4/840f0f?text=4%20Queijos';">
+                    <div class="menu-card-content">
+                        <h3>Quattro Formaggi</h3>
+                        <p class="ingredients">Mussarela, gorgonzola dolce, parmesão maturado e provolone defumado.</p>
+                        <p class="price">R$ 45,00</p>
+                        <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20uma%20Pizza%20Quattro%20Formaggi." 
+                           target="_blank" 
+                           class="btn btn-secondary">
+                           Pedir no WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= BEBIDAS ======================= -->
+        <section id="bebidas" class="container">
+            <h2 class="fade-in">Para Acompanhar</h2>
+            <div class="drinks-list">
+                
+                <div class="drink-item fade-in">
+                    <div class="drink-item-info">
+                        <h3>Refrigerante Lata (350ml)</h3>
+                        <p class="price">R$ 6,00</p>
+                    </div>
+                    <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20um%20Refrigerante%20Lata." 
+                       target="_blank" 
+                       class="btn btn-secondary">
+                       Pedir no WhatsApp
+                    </a>
+                </div>
+
+                <div class="drink-item fade-in">
+                    <div class="drink-item-info">
+                        <h3>Suco Natural (500ml)</h3>
+                        <p class="price">R$ 8,00</p>
+                    </div>
+                    <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20um%20Suco%20Natural." 
+                       target="_blank" 
+                       class="btn btn-secondary">
+                       Pedir no WhatsApp
+                    </a>
+                </div>
+
+                <div class="drink-item fade-in">
+                    <div class="drink-item-info">
+                        <h3>Cerveja Long Neck</h3>
+                        <p class="price">R$ 10,00</p>
+                    </div>
+                    <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20uma%20Cerveja%20Long%20Neck." 
+                       target="_blank" 
+                       class="btn btn-secondary">
+                       Pedir no WhatsApp
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================= CONTATO E LOCALIZAÇÃO ======================= -->
+        <section id="contato">
+            <div class="container">
+                <h2 class="fade-in">Onde Estamos</h2>
+
+                <div class="contact-content">
+                    <div class="contact-info fade-in" style="transition-delay: 100ms;">
+                        <p>
+                            <strong>Endereço:</strong><br>
+                            Rua das Pizzas, 123 – Centro<br>
+                            São Paulo/SP – CEP 01000-000
+                        </p>
+                        <p>
+                            <strong>Horário de Funcionamento:</strong><br>
+                            Segunda a Domingo<br>
+                            18h00 às 23h30
+                        </p>
+                    </div>
+                    <!-- 
+                      Para usar o mapa real, gere um código de incorporação no Google Maps
+                      e cole o <iframe> aqui no lugar desta <div>
+                    -->
+                    <div class="map-embed fade-in" style="transition-delay: 200ms;">
+                       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.07081547134!2d-46.650929!3d-23.5659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59b880cce523%3A0xb662cf4c19d4a28!2sAv.%20Paulista%2C%20900!5e0!3m2!1spt-BR!2sbr!4v1763053256238!5m2!1spt-BR!2sbr" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                    </div>
+                </div>
+
+                <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." 
+                   target="_blank" 
+                   class="btn fade-in">
+                   Pedir pelo WhatsApp
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================= RODAPÉ ======================= -->
+    <footer class="footer">
+        <div class="container">
+            <a href="#inicio" class="footer-logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" 
+                     alt="Logo Pizzaria Tradizione"
+                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/f1ddc4/840f0f?text=Logo';">
+            </a>
+            <p>&copy; 2024 Pizzaria Tradizione. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+                    <i class="ph ph-instagram-logo"></i>
+                </a>
+                <a href="https://wa.me/5599999999999" target="_blank" aria-label="WhatsApp">
+                    <i class="ph ph-whatsapp-logo"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Funcionalidade do Menu Hamburger ---
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const navLinks = document.getElementById('nav-links');
+            const navLinkItems = document.querySelectorAll('.nav-link');
+            const hamburgerIcon = hamburgerBtn.querySelector('i');
+
+            hamburgerBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('is-active');
+                
+                // Alterna o ícone
+                if (navLinks.classList.contains('is-active')) {
+                    hamburgerIcon.className = 'ph ph-x';
+                    // Trava o scroll do body quando o menu está aberto
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    hamburgerIcon.className = 'ph ph-list';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Fecha o menu ao clicar em um link
+            navLinkItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('is-active')) {
+                        navLinks.classList.remove('is-active');
+                        hamburgerIcon.className = 'ph ph-list';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+
+            // --- Animação de Scroll (Fade-in) ---
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1 // Ativa quando 10% do elemento está visível
+                });
+
+                fadeElements.forEach(el => {
+                    observer.observe(el);
+                });
+            } else {
+                // Fallback para navegadores antigos: mostra tudo de uma vez
+                fadeElements.forEach(el => {
+                    el.classList.add('is-visible');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
