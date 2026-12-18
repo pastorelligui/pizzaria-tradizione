@@ -3,46 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pizzaria Tradizione - A Verdadeira Pizza Italiana</title>
-    
-    <!-- Importação das Fontes (Google Fonts) -->
+    <title>Pizzaria Tradizione — A Verdadeira Pizza Italiana</title>
+    <meta name="description" content="Pizzaria Tradizione em São Paulo/SP. Pizzas artesanais assadas na hora, bebidas e pedido rápido pelo WhatsApp.">
+
+    <!-- Google Fonts: Fraunces (Display Editorial) + DM Sans (Corpo limpo) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    
-    <!-- Importação dos Ícones (Phosphor Icons) -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <style>
-        /* ---------------------------------
-        Configurações Globais e Variáveis
-        ---------------------------------
-        */
+        /* =========================================================
+           1. TOKENS SEMÂNTICOS (Cara Própria + Chicote)
+           Mundo: Forno a lenha e papel artesanal de cantina italiana
+        ========================================================= */
         :root {
-            /* Paleta de Cores */
-            --marrom-alaranjado: #d69735;
-            --marrom-terroso: #96753f;
-            --terracota: #c44b27;
-            --vermelho-vibrante: #e12301;
-            --vermelho-escuro: #840f0f;
-            --laranja-intenso: #ffac0e;
-            --amarelo-claro: #f1ddc4;
-            --amarelo-creme: #ecd7b3;
-            --amarelo-dourado: #f1c232;
-            --creme-fundo: #fdfaf5; /* Fundo principal levemente creme */
-            --texto-corpo: #4a4a4a;
-            
-            /* Tipografia */
-            --font-title: 'Playfair Display', serif;
-            --font-text: 'Lato', sans-serif;
+            /* Superfícies e tinta */
+            --bg: #FAF5EC;
+            --surface: #FFFFFF;
+            --surface-sunken: #F1E6D4;
+            --ink-1: #201612;
+            --ink-2: #56453C;
+            --line: #E2D4C0;
 
-            /* Outros */
-            --header-height: 70px;
+            /* Ação única (vermelho-tomate queimado) */
+            --action: #B82914;
+            --action-dark: #8C1E0E;
+            --action-soft: #FCEBE7;
+            --ok: #1E6B45;
+            --ok-soft: #E6F3EC;
+
+            /* Tipografia */
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+            /* Escala e ritmo (base 8px) */
+            --space-1: 8px;
+            --space-2: 16px;
+            --space-3: 24px;
+            --space-4: 32px;
+            --space-5: 40px;
+            --space-6: 48px;
+            --space-8: 64px;
+            --space-10: 80px;
+            --space-12: 96px;
+
+            /* Raios */
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 999px;
+
+            /* Sombras em camadas (profundidade natural) */
+            --shadow-sm: 0 1px 2px rgba(32, 22, 18, 0.06), 0 4px 12px rgba(32, 22, 18, 0.04);
+            --shadow-md: 0 4px 12px rgba(32, 22, 18, 0.07), 0 16px 36px rgba(32, 22, 18, 0.06);
+            --shadow-cta: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px rgba(184, 41, 20, 0.28), 0 2px 6px rgba(32, 22, 18, 0.14);
+            --shadow-cta-hover: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 24px rgba(140, 30, 14, 0.34), 0 3px 8px rgba(32, 22, 18, 0.16);
+
+            /* Medidas */
+            --header-height: 76px;
+            --container-max: 1180px;
         }
 
-        *,
-        *::before,
-        *::after {
+        /* =========================================================
+           2. RESET & BASE ACESSÍVEL
+        ========================================================= */
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -50,13 +78,20 @@
 
         html {
             scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            font-family: var(--font-text);
-            background-color: var(--creme-fundo);
-            color: var(--texto-corpo);
-            line-height: 1.7;
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--ink-1);
+            background-color: var(--bg);
+            /* Atmosfera quente de cantina (gradientes radiais suaves) */
+            background-image:
+                radial-gradient(ellipse 80% 50% at 10% 0%, rgba(214, 151, 53, 0.12), transparent 60%),
+                radial-gradient(ellipse 60% 45% at 95% 18%, rgba(184, 41, 20, 0.06), transparent 60%);
+            overflow-x: hidden;
         }
 
         img {
@@ -64,444 +99,1252 @@
             display: block;
         }
 
-        h1, h2, h3, h4, h5 {
-            font-family: var(--font-title);
-            color: var(--vermelho-escuro);
-            font-weight: 700;
+        button, input, textarea, select {
+            font: inherit;
+            color: inherit;
         }
 
-        h2 {
-            font-size: 2.8rem;
-            text-align: center;
-            margin-bottom: 2.5rem;
-            color: var(--vermelho-escuro);
+        a {
+            color: inherit;
         }
 
-        section {
-            padding: 6rem 0 4rem;
-            /* Adiciona padding superior para compensar o header fixo */
-            padding-top: calc(var(--header-height) + 4rem);
+        /* Foco visível de alto contraste */
+        :focus-visible {
+            outline: 2px solid var(--action);
+            outline-offset: 3px;
+            border-radius: 4px;
         }
 
         .container {
-            max-width: 1200px;
+            width: 100%;
+            max-width: var(--container-max);
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 var(--space-3);
         }
 
-        /* ---------------------------------
-        Botão Padrão (WhatsApp)
-        ---------------------------------
-        */
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            color: var(--ink-1);
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+        }
+
+        /* =========================================================
+           3. BOTÕES & CTA PRINCIPAL (data-cta="principal")
+        ========================================================= */
         .btn {
-            display: inline-block;
-            background-color: var(--vermelho-vibrante);
-            color: white;
-            padding: 0.8rem 1.8rem;
-            border-radius: 50px;
-            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 20px;
+            border-radius: var(--radius-pill);
             font-weight: 700;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: 2px solid var(--vermelho-vibrante);
-            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
         }
 
-        .btn:hover {
-            background-color: var(--vermelho-escuro);
-            border-color: var(--vermelho-escuro);
-            transform: translateY(-3px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        .btn:active {
+            transform: translateY(1px);
         }
 
-        /* Botão secundário (ex: no card) */
+        /* CTA principal com relevo sutil */
+        .btn-primary,
+        [data-cta="principal"] {
+            min-height: 48px;
+            padding: 12px 26px;
+            background: linear-gradient(180deg, #C8321C 0%, var(--action) 55%, var(--action-dark) 100%);
+            color: #FFFFFF;
+            box-shadow: var(--shadow-cta);
+            border-color: rgba(140, 30, 14, 0.4);
+        }
+
+        .btn-primary:hover,
+        [data-cta="principal"]:hover {
+            background: linear-gradient(180deg, #B82914 0%, var(--action-dark) 100%);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-cta-hover);
+        }
+
         .btn-secondary {
-            background-color: transparent;
-            color: var(--vermelho-vibrante);
-            font-size: 0.9rem;
-            padding: 0.6rem 1.2rem;
+            background-color: var(--surface);
+            color: var(--ink-1);
+            border-color: var(--line);
+            box-shadow: var(--shadow-sm);
         }
-         .btn-secondary:hover {
-            background-color: var(--vermelho-escuro);
-            color: white;
-            border-color: var(--vermelho-escuro);
-         }
 
-        /* ---------------------------------
-        Header e Navegação
-        ---------------------------------
-        */
+        .btn-secondary:hover {
+            border-color: var(--ink-2);
+            background-color: var(--surface-sunken);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background-color: var(--action-soft);
+            color: var(--action-dark);
+            border-color: transparent;
+        }
+
+        .btn-ghost:hover {
+            background-color: var(--action);
+            color: #FFFFFF;
+        }
+
+        /* =========================================================
+           4. HEADER & WORDMARK EDITORIAL
+        ========================================================= */
         .header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: var(--header-height);
-            background: rgba(253, 250, 245, 0.9); /* Fundo creme com transparência */
-            backdrop-filter: blur(8px);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-            z-index: 1000;
-            transition: all 0.3s ease;
+            background: rgba(250, 245, 236, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            z-index: 100;
         }
 
         .navbar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             height: 100%;
-            max-width: 1300px; /* Um pouco mais largo para o logo */
+            max-width: var(--container-max);
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 var(--space-3);
+            gap: var(--space-2);
         }
 
-        .nav-logo img {
-            height: 50px;
-            transition: transform 0.3s ease;
+        .wordmark {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink-1);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.45rem;
+            letter-spacing: -0.03em;
+            line-height: 1;
         }
-        .nav-logo img:hover {
-            transform: scale(1.05);
+
+        .wordmark-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--action) 0%, var(--action-dark) 100%);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .wordmark-dot {
+            color: var(--action);
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 2.5rem;
+            align-items: center;
+            gap: var(--space-4);
         }
 
         .nav-links a {
             text-decoration: none;
-            color: var(--marrom-terroso);
-            font-weight: 700;
-            font-size: 1rem;
+            font-weight: 500;
+            color: var(--ink-2);
+            padding: 8px 4px;
             position: relative;
-            padding-bottom: 5px;
+            transition: color 0.2s ease;
         }
-        
+
+        .nav-links a:hover {
+            color: var(--ink-1);
+        }
+
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: 0;
+            bottom: 2px;
             left: 0;
             width: 0;
             height: 2px;
-            background-color: var(--vermelho-vibrante);
-            transition: width 0.3s ease;
+            background-color: var(--action);
+            transition: width 0.2s ease;
         }
 
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
+        .nav-links a:hover::after {
             width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .nav-cart-btn {
+            position: relative;
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: var(--radius-pill);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-cart-btn:hover {
+            border-color: var(--action);
+            background: var(--action-soft);
+        }
+
+        .cart-badge {
+            background: var(--action);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .hamburger-btn {
             display: none;
-            cursor: pointer;
-            background: none;
-            border: none;
-            font-size: 2rem;
-            color: var(--vermelho-escuro);
-        }
-
-        /* ---------------------------------
-        Seção Hero (#inicio)
-        ---------------------------------
-        */
-        #inicio {
-            display: flex;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            border: 1px solid var(--line);
             align-items: center;
             justify-content: center;
-            text-align: center;
-            min-height: 100vh;
-            padding-top: var(--header-height); /* Apenas para garantir */
-            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
-                        url('https://cdn.pixabay.com/photo/2017/12/10/14/47/pizza-3010062_1280.jpg') 
-                        no-repeat center center/cover;
-            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--ink-1);
         }
 
-        .hero-content {
-            max-width: 700px;
+        /* =========================================================
+           5. HERO ASSIMÉTRICO (Conversão imediata em 360x640)
+        ========================================================= */
+        .hero {
+            padding-top: calc(var(--header-height) + var(--space-6));
+            padding-bottom: var(--space-10);
+            position: relative;
         }
 
-        .hero-content h1 {
-            font-size: 4rem;
-            color: white;
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-content .btn {
-            font-size: 1.2rem;
-            padding: 1rem 2.5rem;
-        }
-
-        /* ---------------------------------
-        Seção Cardápio (#cardapio)
-        ---------------------------------
-        */
-        #cardapio {
-            background-color: #fff; /* Fundo branco para destacar os cards */
-        }
-        
-        .menu-grid {
+        .hero-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2.5rem;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: var(--space-6);
+            align-items: center;
         }
 
-        .menu-card {
-            background: var(--creme-fundo);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: var(--surface-sunken);
+            border: 1px solid var(--line);
+            color: var(--ink-2);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin-bottom: var(--space-3);
+        }
+
+        .hero-eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ok);
+            flex-shrink: 0;
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 4.6vw, 3.85rem);
+            font-weight: 800;
+            color: var(--ink-1);
+            margin-bottom: var(--space-2);
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--action);
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--ink-2);
+            max-width: 50ch;
+            margin-bottom: var(--space-4);
+        }
+
+        .hero-ctas {
             display: flex;
-            flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            align-items: center;
         }
 
-        .menu-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        .hero-meta {
+            margin-top: var(--space-3);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            font-size: 0.9rem;
+            color: var(--ink-2);
         }
 
-        .menu-card-image {
+        .hero-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-meta-item i {
+            color: var(--action);
+            font-size: 1.1rem;
+        }
+
+        /* Foto emoldurada do hero */
+        .hero-media {
+            position: relative;
+        }
+
+        .hero-frame {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 8px solid var(--surface);
+            box-shadow: var(--shadow-md);
+            background: var(--surface-sunken);
+            aspect-ratio: 4 / 3;
+        }
+
+        .hero-frame img {
             width: 100%;
-            height: 220px;
+            height: 100%;
             object-fit: cover;
         }
 
-        .menu-card-content {
-            padding: 1.5rem;
+        .hero-badge {
+            position: absolute;
+            bottom: -18px;
+            left: -18px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-badge-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--action-soft);
+            color: var(--action);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .hero-badge-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--ink-1);
+            line-height: 1.2;
+        }
+
+        .hero-badge-sub {
+            font-size: 0.82rem;
+            color: var(--ink-2);
+        }
+
+        /* =========================================================
+           6. BARRA UTILITÁRIA DE CEP (Costura visual estilo Pizza Hut)
+        ========================================================= */
+        .cep-bar-wrapper {
+            position: relative;
+            z-index: 10;
+            margin-top: calc(var(--space-6) * -1);
+            margin-bottom: var(--space-8);
+        }
+
+        .cep-bar {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-md);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: var(--space-3);
+            align-items: center;
+        }
+
+        .cep-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .cep-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--action-soft);
+            color: var(--action);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .cep-info h2 {
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+        }
+
+        .cep-info p {
+            font-size: 0.9rem;
+            color: var(--ink-2);
+        }
+
+        .cep-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .cep-input-group {
+            position: relative;
+        }
+
+        .cep-input {
+            min-height: 48px;
+            width: 190px;
+            padding: 0 16px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--line);
+            background: var(--bg);
+            color: var(--ink-1);
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .cep-input:focus {
+            outline: none;
+            border-color: var(--action);
+            background: var(--surface);
+        }
+
+        .cep-feedback {
+            grid-column: 1 / -1;
+            display: none;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+        }
+
+        .cep-feedback.is-visible {
+            display: flex;
+        }
+
+        .cep-feedback.is-ok {
+            background: var(--ok-soft);
+            color: var(--ok);
+            border: 1px solid rgba(30, 107, 69, 0.22);
+        }
+
+        .cep-feedback.is-info {
+            background: var(--surface-sunken);
+            color: var(--ink-1);
+            border: 1px solid var(--line);
+        }
+
+        /* =========================================================
+           7. CABEÇALHOS DE SEÇÃO
+        ========================================================= */
+        .section {
+            padding: var(--space-10) 0;
+            scroll-margin-top: var(--header-height);
+        }
+
+        .section-sunken {
+            background-color: var(--surface-sunken);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: var(--space-3);
+            margin-bottom: var(--space-5);
+            flex-wrap: wrap;
+        }
+
+        .section-kicker {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--action);
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+            font-weight: 700;
+        }
+
+        .section-desc {
+            color: var(--ink-2);
+            max-width: 48ch;
+        }
+
+        /* =========================================================
+           8. CARDÁPIO ASSIMÉTRICO (Sem 3 cards iguais)
+        ========================================================= */
+        .menu-layout {
+            display: grid;
+            gap: var(--space-4);
+        }
+
+        /* Destaque horizontal — Margherita */
+        .pizza-featured {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .pizza-featured:hover {
+            transform: translateY(-3px);
+        }
+
+        .pizza-featured-media {
+            position: relative;
+            min-height: 320px;
+            background: var(--surface-sunken);
+        }
+
+        .pizza-featured-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--ink-1);
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pizza-featured-body {
+            padding: var(--space-5);
             display: flex;
             flex-direction: column;
-            flex-grow: 1; /* Faz o conteúdo crescer */
+            justify-content: center;
         }
 
-        .menu-card-content h3 {
-            font-size: 1.8rem;
-            color: var(--vermelho-vibrante);
-            margin-bottom: 0.5rem;
+        .pizza-featured-body h3 {
+            font-size: clamp(1.75rem, 2.6vw, 2.3rem);
+            margin-bottom: var(--space-1);
         }
 
-        .menu-card-content .ingredients {
-            font-style: italic;
-            color: #666;
-            margin-bottom: 1rem;
-            flex-grow: 1; /* Empurra o preço para baixo */
+        .pizza-ingredients {
+            color: var(--ink-2);
+            font-size: 1rem;
+            margin-bottom: var(--space-3);
         }
 
-        .menu-card-content .price {
-            font-size: 1.5rem;
+        .pizza-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: var(--space-2);
+            margin-bottom: var(--space-3);
+            padding-top: var(--space-2);
+            border-top: 1px dashed var(--line);
+        }
+
+        .pizza-price {
+            font-family: var(--font-display);
+            font-size: 1.9rem;
             font-weight: 700;
-            color: var(--marrom-terroso);
-            margin-bottom: 1.5rem;
+            color: var(--ink-1);
         }
 
-        /* ---------------------------------
-        Seção Bebidas (#bebidas)
-        ---------------------------------
-        */
-        .drinks-list {
-            max-width: 900px;
-            margin: 0 auto;
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .drink-item {
+        .pizza-actions {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 2rem;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            gap: 10px;
         }
 
-        .drink-item-info {
-            flex-basis: 50%;
+        /* Grid 6/6 para as demais pizzas */
+        .pizza-pair {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+        }
+
+        .pizza-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pizza-card-media {
+            aspect-ratio: 16 / 10;
+            background: var(--surface-sunken);
+            overflow: hidden;
+        }
+
+        .pizza-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .pizza-card-body {
+            padding: var(--space-3);
+            display: flex;
+            flex-direction: column;
             flex-grow: 1;
         }
 
-        .drink-item-info h3 {
-            font-size: 1.5rem;
-            color: var(--marrom-terroso);
+        .pizza-card-body h3 {
+            font-size: 1.55rem;
+            margin-bottom: 6px;
         }
 
-        .drink-item-info .price {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--terracota);
-        }
-        
-        .drink-item .btn {
-            flex-shrink: 0; /* Impede que o botão encolha */
-            margin-top: 1rem; /* Adiciona margem em mobile */
+        .pizza-card-body .pizza-ingredients {
+            flex-grow: 1;
+            margin-bottom: var(--space-2);
+            font-size: 0.96rem;
         }
 
-        /* ---------------------------------
-        Seção Contato (#contato)
-        ---------------------------------
-        */
-        #contato {
-            background-color: var(--amarelo-creme);
-            text-align: center;
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+        .pizza-card-footer {
+            display: flex;
             align-items: center;
-            text-align: left;
-            max-width: 1100px;
-            margin: 0 auto 3rem auto;
+            justify-content: space-between;
+            gap: var(--space-2);
+            padding-top: var(--space-2);
+            border-top: 1px dashed var(--line);
+            flex-wrap: wrap;
         }
 
-        .contact-info p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: var(--marrom-terroso);
-        }
-        
-        .contact-info p strong {
-            color: var(--vermelho-escuro);
+        .pizza-card-price {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--ink-1);
         }
 
-        .map-embed {
-            width: 100%;
-            height: 350px;
-            border-radius: 12px;
-            border: 5px solid white;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            /* Usando um placeholder, substitua o src pelo seu iframe do Google Maps */
-            background: url('https://placehold.co/600x400/f1ddc4/840f0f?text=Mapa+da+Pizzaria+Aqui') no-repeat center center/cover;
+        /* =========================================================
+           9. BEBIDAS (Lista editorial / cardápio impresso)
+        ========================================================= */
+        .drinks-sheet {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-sm);
+            max-width: 820px;
         }
 
-        #contato .btn {
-            font-size: 1.1rem;
-            padding: 0.9rem 2.2rem;
+        .drink-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-2);
+            padding: var(--space-2) 0;
+            border-bottom: 1px solid var(--line);
         }
 
-        /* ---------------------------------
-        Rodapé (Footer)
-        ---------------------------------
-        */
-        .footer {
-            background: var(--marrom-terroso);
-            color: var(--amarelo-creme);
-            padding: 3rem 0;
-            text-align: center;
+        .drink-row:first-child {
+            padding-top: 0;
         }
 
-        .footer .container {
+        .drink-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .drink-meta {
             display: flex;
             flex-direction: column;
+            gap: 2px;
+        }
+
+        .drink-name {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink-1);
+        }
+
+        .drink-sub {
+            font-size: 0.88rem;
+            color: var(--ink-2);
+        }
+
+        .drink-right {
+            display: flex;
             align-items: center;
-            gap: 1.5rem;
+            gap: var(--space-3);
+            flex-shrink: 0;
         }
 
-        .footer-logo img {
-            height: 50px;
-            /* Invertendo a cor da logo para ficar clara no fundo escuro */
-            filter: brightness(0) invert(1) opacity(0.8);
+        .drink-price {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--ink-1);
         }
 
-        .footer p {
+        /* =========================================================
+           10. ONDE ESTAMOS (Grid 5/7)
+        ========================================================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: var(--space-5);
+            align-items: stretch;
+        }
+
+        .contact-panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: var(--space-4);
+        }
+
+        .contact-block + .contact-block {
+            margin-top: var(--space-3);
+            padding-top: var(--space-3);
+            border-top: 1px dashed var(--line);
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--action);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-text {
+            color: var(--ink-1);
+            font-size: 1.05rem;
+            line-height: 1.55;
+        }
+
+        .copy-address-btn {
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            border: none;
+            color: var(--action-dark);
+            font-weight: 700;
             font-size: 0.9rem;
-            color: var(--amarelo-claro);
+            cursor: pointer;
+            padding: 6px 0;
+            min-height: 44px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .map-frame {
+            background: var(--surface);
+            border: 8px solid var(--surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            min-height: 360px;
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            border: 0;
+            display: block;
+        }
+
+        /* =========================================================
+           11. RODAPÉ ENXUTO
+        ========================================================= */
+        .footer {
+            background: var(--ink-1);
+            color: #F1E6D4;
+            padding: var(--space-6) 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+        }
+
+        .footer .wordmark {
+            color: #FAF5EC;
+        }
+
+        .footer-copy {
+            font-size: 0.9rem;
+            color: #CFC2B2;
+        }
+
+        .footer-address {
+            font-size: 0.85rem;
+            color: #A89886;
+            margin-top: 4px;
         }
 
         .social-links {
             display: flex;
-            gap: 1.5rem;
+            gap: 10px;
         }
 
-        .social-links a {
-            color: var(--amarelo-creme);
-            font-size: 1.8rem;
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(250, 245, 236, 0.22);
+            color: #FAF5EC;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
             text-decoration: none;
-            transition: color 0.3s ease, transform 0.3s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
-        .social-links a:hover {
-            color: white;
-            transform: translateY(-3px);
+        .social-link:hover {
+            background: var(--action);
+            border-color: var(--action);
         }
 
-        /* ---------------------------------
-        Animação de Scroll (Fade-in)
-        ---------------------------------
-        */
-        .fade-in {
+        /* =========================================================
+           12. SACOLA FLUTUANTE & DRAWER DE PEDIDO
+        ========================================================= */
+        .floating-cart {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
             opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.6s ease-out, transform 0.8s ease-out;
+            visibility: hidden;
+            z-index: 120;
+            transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+            width: calc(100% - 32px);
+            max-width: 440px;
         }
 
-        .fade-in.is-visible {
+        .floating-cart.is-visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .floating-cart-btn {
+            width: 100%;
+            min-height: 56px;
+            padding: 12px 20px;
+            border-radius: var(--radius-pill);
+            background: var(--ink-1);
+            color: #FAF5EC;
+            border: 1px solid rgba(250, 245, 236, 0.14);
+            box-shadow: 0 12px 32px rgba(32, 22, 18, 0.32);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .floating-cart-btn:hover {
+            background: var(--action-dark);
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(32, 22, 18, 0.52);
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .drawer-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: var(--bg);
+            z-index: 210;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 32px rgba(32, 22, 18, 0.2);
+        }
+
+        .drawer.is-open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            padding: var(--space-3);
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-header h3 {
+            font-size: 1.4rem;
+        }
+
+        .drawer-close {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .drawer-body {
+            padding: var(--space-3);
+            overflow-y: auto;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .drawer-empty {
+            text-align: center;
+            padding: var(--space-6) var(--space-2);
+            color: var(--ink-2);
+        }
+
+        .cart-item {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--ink-1);
+        }
+
+        .cart-item-price {
+            font-size: 0.88rem;
+            color: var(--ink-2);
+        }
+
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-sunken);
+            border-radius: var(--radius-pill);
+            padding: 4px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--surface);
+            color: var(--ink-1);
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-value {
+            min-width: 18px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .delivery-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: var(--surface-sunken);
+            padding: 4px;
+            border-radius: var(--radius-pill);
+        }
+
+        .delivery-option {
+            min-height: 40px;
+            border: none;
+            border-radius: var(--radius-pill);
+            background: transparent;
+            color: var(--ink-2);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .delivery-option.is-active {
+            background: var(--surface);
+            color: var(--ink-1);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ink-2);
+            margin-bottom: 6px;
+        }
+
+        .field-input,
+        .field-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--line);
+            background: var(--surface);
+            color: var(--ink-1);
+        }
+
+        .field-textarea {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .drawer-footer {
+            padding: var(--space-3);
+            background: var(--surface);
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .drawer-total-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        /* Toast de feedback sutil */
+        .toast {
+            position: fixed;
+            top: calc(var(--header-height) + 12px);
+            right: 16px;
+            background: var(--ink-1);
+            color: #FAF5EC;
+            padding: 12px 18px;
+            border-radius: var(--radius-pill);
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            z-index: 300;
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toast.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
 
+        /* =========================================================
+           13. ANIMAÇÕES SUAVES (Respeitando prefers-reduced-motion)
+        ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
 
-        /* ---------------------------------
-        Responsividade (Mobile-first)
-        ---------------------------------
-        */
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-        /* Tablet e Mobile */
-        @media (max-width: 900px) {
-            h2 {
-                font-size: 2.3rem;
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
             }
-
-            .contact-content {
-                grid-template-columns: 1fr;
-                text-align: center;
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
             }
-            .contact-info {
-                order: 2; /* Informações vêm depois do mapa */
-            }
-            .map-embed {
-                order: 1;
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
             }
         }
 
-        /* Apenas Mobile */
-        @media (max-width: 768px) {
-            :root {
-                --header-height: 60px; /* Header menor no mobile */
-            }
-            
-            section {
-                 padding-top: calc(var(--header-height) + 3rem);
+        /* =========================================================
+           14. RESPONSIVIDADE (360px até Desktop)
+        ========================================================= */
+        @media (max-width: 960px) {
+            .hero-grid,
+            .pizza-featured,
+            .contact-grid {
+                grid-template-columns: 1fr;
             }
 
-            .hamburger-btn {
-                display: block;
-                z-index: 1001; /* Acima do menu */
+            .hero-badge {
+                left: 12px;
+                bottom: 12px;
+            }
+
+            .cep-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .cep-form {
+                width: 100%;
+            }
+
+            .cep-input {
+                flex-grow: 1;
+                width: auto;
+            }
+
+            .pizza-featured-body {
+                padding: var(--space-3);
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 64px;
             }
 
             .nav-links {
                 position: fixed;
-                top: 0;
+                top: var(--header-height);
                 left: 0;
                 width: 100%;
-                height: 100vh;
-                background: var(--creme-fundo);
+                height: calc(100vh - var(--header-height));
+                background: var(--bg);
                 flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 2rem;
-                
-                /* Animação do menu */
+                justify-content: flex-start;
+                padding-top: var(--space-6);
+                gap: var(--space-4);
                 transform: translateX(100%);
                 opacity: 0;
                 visibility: hidden;
-                transition: transform 0.4s ease, opacity 0.4s ease, visibility 0.4s;
+                transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+                border-top: 1px solid var(--line);
             }
 
             .nav-links.is-active {
@@ -511,49 +1354,63 @@
             }
 
             .nav-links a {
-                font-size: 1.5rem;
-                color: var(--vermelho-escuro);
+                font-size: 1.35rem;
+                color: var(--ink-1);
+                font-family: var(--font-display);
             }
 
-            .nav-logo img {
-                height: 40px;
+            .nav-cta-desktop {
+                display: none;
             }
 
-            .hero-content h1 {
-                font-size: 2.8rem;
-            }
-            
-            .hero-content .btn {
-                font-size: 1rem;
-                padding: 0.8rem 1.8rem;
+            .hamburger-btn {
+                display: inline-flex;
             }
 
-            .menu-grid {
-                 grid-template-columns: 1fr; /* Coluna única */
+            .hero {
+                padding-top: calc(var(--header-height) + var(--space-3));
+                padding-bottom: var(--space-8);
             }
-            
-            .drink-item {
+
+            .hero-ctas {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .cep-bar-wrapper {
+                margin-top: calc(var(--space-4) * -1);
+            }
+
+            .pizza-pair {
+                grid-template-columns: 1fr;
+            }
+
+            .drink-row {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 1rem;
             }
-            .drink-item .btn {
+
+            .drink-right {
                 width: 100%;
-                text-align: center;
+                justify-content: space-between;
+            }
+
+            .container {
+                padding: 0 var(--space-2);
             }
         }
-
     </style>
 </head>
 <body>
 
     <!-- ======================= HEADER ======================= -->
     <header class="header">
-        <nav class="navbar">
-            <a href="#inicio" class="nav-logo">
-                <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" 
-                     alt="Logo Pizzaria Tradizione"
-                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/f1ddc4/840f0f?text=Logo';">
+        <nav class="navbar" aria-label="Navegação principal">
+            <a href="#inicio" class="wordmark" aria-label="Pizzaria Tradizione - Início">
+                <span class="wordmark-mark" aria-hidden="true">
+                    <i class="ph-fill ph-pizza"></i>
+                </span>
+                <span>Tradizione<span class="wordmark-dot">.</span></span>
             </a>
 
             <ul class="nav-links" id="nav-links">
@@ -563,248 +1420,790 @@
                 <li><a href="#contato" class="nav-link">Contato</a></li>
             </ul>
 
-            <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menu">
-                <i class="ph ph-list"></i>
-            </button>
+            <div class="nav-actions">
+                <button type="button" class="nav-cart-btn" id="open-cart-header" aria-label="Abrir sacola de pedido">
+                    <i class="ph ph-bag" aria-hidden="true"></i>
+                    <span class="tabular" id="header-cart-count">0</span>
+                </button>
+                <a href="https://wa.me/5599999999999?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary nav-cta-desktop">
+                    Pedir agora
+                </a>
+                <button type="button"
+                        class="hamburger-btn"
+                        id="hamburger-btn"
+                        aria-label="Abrir menu"
+                        aria-expanded="false"
+                        aria-controls="nav-links">
+                    <i class="ph ph-list" aria-hidden="true"></i>
+                </button>
+            </div>
         </nav>
     </header>
 
     <main>
-
         <!-- ======================= HERO ======================= -->
-        <section id="inicio">
-            <div class="hero-content fade-in">
-                <h1>A verdadeira pizza italiana, feita com amor e ingredientes selecionados.</h1>
-                <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." 
-                   target="_blank" 
-                   class="btn">
-                   Fazer Pedido no WhatsApp
-                </a>
-            </div>
-        </section>
-
-        <!-- ======================= CARDÁPIO DE PIZZAS ======================= -->
-        <section id="cardapio" class="container">
-            <h2 class="fade-in">Nosso Cardápio</h2>
-            
-            <div class="menu-grid">
-                <!-- Pizza 1: Margherita -->
-                <div class="menu-card fade-in" style="transition-delay: 100ms;">
-                    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                         alt="Pizza Margherita" 
-                         class="menu-card-image"
-                         onerror="this.onerror=null;this.src='https://placehold.co/400x220/f1ddc4/840f0f?text=Margherita';">
-                    <div class="menu-card-content">
-                        <h3>Margherita</h3>
-                        <p class="ingredients">Molho de tomate fresco, mussarela de búfala, manjericão e azeite extra-virgem.</p>
-                        <p class="price">R$ 39,90</p>
-                        <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20uma%20Pizza%20Margherita." 
-                           target="_blank" 
-                           class="btn btn-secondary">
-                           Pedir no WhatsApp
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Pizza 2: Calabresa -->
-                <div class="menu-card fade-in" style="transition-delay: 200ms;">
-                    <img src="https://cdn.pixabay.com/photo/2017/06/17/15/06/pan-pizza-2412474_1280.jpg" 
-                         alt="Pizza de Calabresa" 
-                         class="menu-card-image"
-                         onerror="this.onerror=null;this.src='https://placehold.co/400x220/f1ddc4/840f0f?text=Calabresa';">
-                    <div class="menu-card-content">
-                        <h3>Calabresa Artesanal</h3>
-                        <p class="ingredients">Calabresa curada artesanalmente, fatias de cebola roxa e orégano fresco.</p>
-                        <p class="price">R$ 42,00</p>
-                        <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20uma%20Pizza%20Calabresa%20Artesanal." 
-                           target="_blank" 
-                           class="btn btn-secondary">
-                           Pedir no WhatsApp
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Pizza 3: Quatro Queijos -->
-                <div class="menu-card fade-in" style="transition-delay: 300ms;">
-                    <img src="https://cdn.pixabay.com/photo/2017/08/15/20/04/wood-fired-pizzas-2645327_1280.jpg" 
-                         alt="Pizza Quatro Queijos" 
-                         class="menu-card-image"
-                         onerror="this.onerror=null;this.src='https://placehold.co/400x220/f1ddc4/840f0f?text=4%20Queijos';">
-                    <div class="menu-card-content">
-                        <h3>Quattro Formaggi</h3>
-                        <p class="ingredients">Mussarela, gorgonzola dolce, parmesão maturado e provolone defumado.</p>
-                        <p class="price">R$ 45,00</p>
-                        <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20uma%20Pizza%20Quattro%20Formaggi." 
-                           target="_blank" 
-                           class="btn btn-secondary">
-                           Pedir no WhatsApp
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ======================= BEBIDAS ======================= -->
-        <section id="bebidas" class="container">
-            <h2 class="fade-in">Para Acompanhar</h2>
-            <div class="drinks-list">
-                
-                <div class="drink-item fade-in">
-                    <div class="drink-item-info">
-                        <h3>Refrigerante Lata (350ml)</h3>
-                        <p class="price">R$ 6,00</p>
-                    </div>
-                    <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20um%20Refrigerante%20Lata." 
-                       target="_blank" 
-                       class="btn btn-secondary">
-                       Pedir no WhatsApp
-                    </a>
-                </div>
-
-                <div class="drink-item fade-in">
-                    <div class="drink-item-info">
-                        <h3>Suco Natural (500ml)</h3>
-                        <p class="price">R$ 8,00</p>
-                    </div>
-                    <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20um%20Suco%20Natural." 
-                       target="_blank" 
-                       class="btn btn-secondary">
-                       Pedir no WhatsApp
-                    </a>
-                </div>
-
-                <div class="drink-item fade-in">
-                    <div class="drink-item-info">
-                        <h3>Cerveja Long Neck</h3>
-                        <p class="price">R$ 10,00</p>
-                    </div>
-                    <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20pedir%20uma%20Cerveja%20Long%20Neck." 
-                       target="_blank" 
-                       class="btn btn-secondary">
-                       Pedir no WhatsApp
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ======================= CONTATO E LOCALIZAÇÃO ======================= -->
-        <section id="contato">
+        <section id="inicio" class="hero">
             <div class="container">
-                <h2 class="fade-in">Onde Estamos</h2>
-
-                <div class="contact-content">
-                    <div class="contact-info fade-in" style="transition-delay: 100ms;">
-                        <p>
-                            <strong>Endereço:</strong><br>
-                            Rua das Pizzas, 123 – Centro<br>
-                            São Paulo/SP – CEP 01000-000
+                <div class="hero-grid">
+                    <div>
+                        <div class="hero-eyebrow">
+                            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                            <span>Aberto todos os dias · 18h00 às 23h30</span>
+                        </div>
+                        <h1 class="hero-title">
+                            A verdadeira pizza italiana, <em>assada na hora</em> para chegar quente na sua mesa.
+                        </h1>
+                        <p class="hero-subtitle">
+                            Ingredientes selecionados, receitas clássicas e pedido direto pelo WhatsApp — sem complicação.
                         </p>
-                        <p>
-                            <strong>Horário de Funcionamento:</strong><br>
-                            Segunda a Domingo<br>
-                            18h00 às 23h30
-                        </p>
+                        <div class="hero-ctas">
+                            <a href="https://wa.me/5599999999999?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido."
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               data-cta="principal"
+                               class="btn btn-primary">
+                                <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
+                                Pedir pelo WhatsApp
+                            </a>
+                            <a href="#cardapio" class="btn btn-secondary">
+                                Ver cardápio
+                            </a>
+                        </div>
+                        <div class="hero-meta">
+                            <span class="hero-meta-item">
+                                <i class="ph ph-map-pin" aria-hidden="true"></i>
+                                Centro, São Paulo/SP
+                            </span>
+                            <span class="hero-meta-item">
+                                <i class="ph ph-clock" aria-hidden="true"></i>
+                                Segunda a Domingo
+                            </span>
+                        </div>
                     </div>
-                    <!-- 
-                      Para usar o mapa real, gere um código de incorporação no Google Maps
-                      e cole o <iframe> aqui no lugar desta <div>
-                    -->
-                    <div class="map-embed fade-in" style="transition-delay: 200ms;">
-                       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.07081547134!2d-46.650929!3d-23.5659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59b880cce523%3A0xb662cf4c19d4a28!2sAv.%20Paulista%2C%20900!5e0!3m2!1spt-BR!2sbr!4v1763053256238!5m2!1spt-BR!2sbr" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                    </div>
-                </div>
 
-                <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." 
-                   target="_blank" 
-                   class="btn fade-in">
-                   Pedir pelo WhatsApp
-                </a>
+                    <div class="hero-media">
+                        <div class="hero-frame">
+                            <img src="https://cdn.pixabay.com/photo/2017/12/10/14/47/pizza-3010062_1280.jpg"
+                                 alt="Pizza artesanal italiana da Pizzaria Tradizione recém-saída do forno"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/F1E6D4/201612?text=Pizzaria+Tradizione';">
+                        </div>
+                        <div class="hero-badge">
+                            <div class="hero-badge-icon" aria-hidden="true">
+                                <i class="ph-fill ph-fire"></i>
+                            </div>
+                            <div>
+                                <div class="hero-badge-title">Feita sob pedido</div>
+                                <div class="hero-badge-sub">Entrega e retirada no balcão</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
+        <!-- ======================= BARRA UTILITÁRIA DE CEP ======================= -->
+        <div class="container cep-bar-wrapper">
+            <div class="cep-bar" role="region" aria-label="Verificação de CEP para entrega">
+                <div class="cep-info">
+                    <div class="cep-icon" aria-hidden="true">
+                        <i class="ph-fill ph-moped-front"></i>
+                    </div>
+                    <div>
+                        <h2>Entregamos na sua rua?</h2>
+                        <p>Digite seu CEP para verificar a região e agilizar seu pedido.</p>
+                    </div>
+                </div>
+
+                <form class="cep-form" id="cep-form" novalidate>
+                    <div class="cep-input-group">
+                        <label for="cep-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">CEP</label>
+                        <input type="text"
+                               id="cep-input"
+                               class="cep-input"
+                               placeholder="01000-000"
+                               inputmode="numeric"
+                               maxlength="9"
+                               autocomplete="postal-code">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Consultar
+                    </button>
+                </form>
+
+                <div class="cep-feedback" id="cep-feedback" role="status" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <!-- ======================= CARDÁPIO ASSIMÉTRICO ======================= -->
+        <section id="cardapio" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-kicker">Nosso Cardápio</span>
+                        <h2 class="section-title">Clássicas da casa</h2>
+                    </div>
+                    <p class="section-desc">
+                        Monte seu pedido adicionando as pizzas e bebidas na sacola ou peça um sabor direto pelo WhatsApp.
+                    </p>
+                </div>
+
+                <div class="menu-layout">
+                    <!-- Destaque Principal: Margherita -->
+                    <article class="pizza-featured reveal">
+                        <div class="pizza-featured-media">
+                            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                 alt="Pizza Margherita"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x520/F1E6D4/201612?text=Margherita';">
+                            <span class="featured-tag">
+                                <i class="ph-fill ph-star" aria-hidden="true"></i>
+                                Clássica da casa
+                            </span>
+                        </div>
+                        <div class="pizza-featured-body">
+                            <h3>Margherita</h3>
+                            <p class="pizza-ingredients">
+                                Molho de tomate fresco, mussarela de búfala, manjericão e azeite extra-virgem.
+                            </p>
+                            <div class="pizza-price-row">
+                                <span class="pizza-price tabular">R$ 39,90</span>
+                                <span style="font-size:0.88rem;color:var(--ink-2);">Pronta para pedido</span>
+                            </div>
+                            <div class="pizza-actions">
+                                <button type="button"
+                                        class="btn btn-primary add-to-cart"
+                                        data-id="margherita"
+                                        data-name="Pizza Margherita"
+                                        data-price="39.90">
+                                    <i class="ph ph-plus" aria-hidden="true"></i>
+                                    Adicionar ao pedido
+                                </button>
+                                <a href="https://wa.me/5599999999999?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20Pizza%20Margherita."
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn btn-secondary">
+                                    Pedir no WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Grid 6/6: Calabresa Artesanal & Quattro Formaggi -->
+                    <div class="pizza-pair">
+                        <article class="pizza-card reveal">
+                            <div class="pizza-card-media">
+                                <img src="https://cdn.pixabay.com/photo/2017/06/17/15/06/pan-pizza-2412474_1280.jpg"
+                                     alt="Pizza de Calabresa Artesanal"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/640x400/F1E6D4/201612?text=Calabresa+Artesanal';">
+                            </div>
+                            <div class="pizza-card-body">
+                                <h3>Calabresa Artesanal</h3>
+                                <p class="pizza-ingredients">
+                                    Calabresa curada artesanalmente, fatias de cebola roxa e orégano fresco.
+                                </p>
+                                <div class="pizza-card-footer">
+                                    <span class="pizza-card-price tabular">R$ 42,00</span>
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                        <button type="button"
+                                                class="btn btn-ghost add-to-cart"
+                                                data-id="calabresa"
+                                                data-name="Pizza Calabresa Artesanal"
+                                                data-price="42.00">
+                                            <i class="ph ph-plus" aria-hidden="true"></i>
+                                            Adicionar
+                                        </button>
+                                        <a href="https://wa.me/5599999999999?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20Pizza%20Calabresa%20Artesanal."
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="btn btn-secondary"
+                                           aria-label="Pedir Calabresa Artesanal no WhatsApp">
+                                            <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pizza-card reveal">
+                            <div class="pizza-card-media">
+                                <img src="https://cdn.pixabay.com/photo/2017/08/15/20/04/wood-fired-pizzas-2645327_1280.jpg"
+                                     alt="Pizza Quattro Formaggi"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/640x400/F1E6D4/201612?text=Quattro+Formaggi';">
+                            </div>
+                            <div class="pizza-card-body">
+                                <h3>Quattro Formaggi</h3>
+                                <p class="pizza-ingredients">
+                                    Mussarela, gorgonzola dolce, parmesão maturado e provolone defumado.
+                                </p>
+                                <div class="pizza-card-footer">
+                                    <span class="pizza-card-price tabular">R$ 45,00</span>
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                        <button type="button"
+                                                class="btn btn-ghost add-to-cart"
+                                                data-id="quattro-formaggi"
+                                                data-name="Pizza Quattro Formaggi"
+                                                data-price="45.00">
+                                            <i class="ph ph-plus" aria-hidden="true"></i>
+                                            Adicionar
+                                        </button>
+                                        <a href="https://wa.me/5599999999999?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20Pizza%20Quattro%20Formaggi."
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="btn btn-secondary"
+                                           aria-label="Pedir Quattro Formaggi no WhatsApp">
+                                            <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= BEBIDAS (Lista editorial) ======================= -->
+        <section id="bebidas" class="section section-sunken">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-kicker">Para Acompanhar</span>
+                        <h2 class="section-title">Bebidas geladas</h2>
+                    </div>
+                    <p class="section-desc">
+                        Adicione à sacola junto com a sua pizza para receber tudo no mesmo pedido.
+                    </p>
+                </div>
+
+                <div class="drinks-sheet reveal">
+                    <div class="drink-row">
+                        <div class="drink-meta">
+                            <span class="drink-name">Refrigerante Lata (350ml)</span>
+                            <span class="drink-sub">Gelado, pronto para acompanhar</span>
+                        </div>
+                        <div class="drink-right">
+                            <span class="drink-price tabular">R$ 6,00</span>
+                            <button type="button"
+                                    class="btn btn-ghost add-to-cart"
+                                    data-id="refri-lata"
+                                    data-name="Refrigerante Lata (350ml)"
+                                    data-price="6.00">
+                                <i class="ph ph-plus" aria-hidden="true"></i>
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="drink-row">
+                        <div class="drink-meta">
+                            <span class="drink-name">Suco Natural (500ml)</span>
+                            <span class="drink-sub">Servido bem gelado</span>
+                        </div>
+                        <div class="drink-right">
+                            <span class="drink-price tabular">R$ 8,00</span>
+                            <button type="button"
+                                    class="btn btn-ghost add-to-cart"
+                                    data-id="suco-natural"
+                                    data-name="Suco Natural (500ml)"
+                                    data-price="8.00">
+                                <i class="ph ph-plus" aria-hidden="true"></i>
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="drink-row">
+                        <div class="drink-meta">
+                            <span class="drink-name">Cerveja Long Neck</span>
+                            <span class="drink-sub">Garrafa gelada</span>
+                        </div>
+                        <div class="drink-right">
+                            <span class="drink-price tabular">R$ 10,00</span>
+                            <button type="button"
+                                    class="btn btn-ghost add-to-cart"
+                                    data-id="cerveja-long-neck"
+                                    data-name="Cerveja Long Neck"
+                                    data-price="10.00">
+                                <i class="ph ph-plus" aria-hidden="true"></i>
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= ONDE ESTAMOS ======================= -->
+        <section id="contato" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-kicker">Onde Estamos</span>
+                        <h2 class="section-title">Venha retirar ou peça em casa</h2>
+                    </div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-panel reveal">
+                        <div>
+                            <div class="contact-block">
+                                <div class="contact-label">
+                                    <i class="ph-fill ph-map-pin" aria-hidden="true"></i>
+                                    Endereço
+                                </div>
+                                <p class="contact-text">
+                                    Rua das Pizzas, 123 – Centro<br>
+                                    São Paulo/SP – CEP 01000-000
+                                </p>
+                                <button type="button" class="copy-address-btn" id="copy-address-btn">
+                                    <i class="ph ph-copy" aria-hidden="true"></i>
+                                    Copiar endereço
+                                </button>
+                            </div>
+
+                            <div class="contact-block">
+                                <div class="contact-label">
+                                    <i class="ph-fill ph-clock" aria-hidden="true"></i>
+                                    Horário de Funcionamento
+                                </div>
+                                <p class="contact-text">
+                                    Segunda a Domingo<br>
+                                    18h00 às 23h30
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/5599999999999?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-primary"
+                           style="width:100%;">
+                            <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
+                            Pedir pelo WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="map-frame reveal">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.07081547134!2d-46.650929!3d-23.5659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59b880cce523%3A0xb662cf4c19d4a28!2sAv.%20Paulista%2C%20900!5e0!3m2!1spt-BR!2sbr!4v1763053256238!5m2!1spt-BR!2sbr"
+                                title="Mapa da Pizzaria Tradizione"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- ======================= RODAPÉ ======================= -->
     <footer class="footer">
         <div class="container">
-            <a href="#inicio" class="footer-logo">
-                <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" 
-                     alt="Logo Pizzaria Tradizione"
-                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/f1ddc4/840f0f?text=Logo';">
-            </a>
-            <p>&copy; 2024 Pizzaria Tradizione. Todos os direitos reservados.</p>
-            <div class="social-links">
-                <a href="https://instagram.com" target="_blank" aria-label="Instagram">
-                    <i class="ph ph-instagram-logo"></i>
-                </a>
-                <a href="https://wa.me/5599999999999" target="_blank" aria-label="WhatsApp">
-                    <i class="ph ph-whatsapp-logo"></i>
-                </a>
+            <div class="footer-inner">
+                <div>
+                    <a href="#inicio" class="wordmark">
+                        <span class="wordmark-mark" aria-hidden="true">
+                            <i class="ph-fill ph-pizza"></i>
+                        </span>
+                        <span>Tradizione<span class="wordmark-dot">.</span></span>
+                    </a>
+                    <p class="footer-address">Rua das Pizzas, 123 – Centro, São Paulo/SP – CEP 01000-000</p>
+                </div>
+
+                <p class="footer-copy">&copy; 2026 Pizzaria Tradizione. Todos os direitos reservados.</p>
+
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                        <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://wa.me/5599999999999" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
+                        <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </footer>
 
+    <!-- ======================= SACOLA FLUTUANTE ======================= -->
+    <div class="floating-cart" id="floating-cart">
+        <button type="button" class="floating-cart-btn" id="open-cart-floating">
+            <span>
+                <i class="ph-fill ph-bag" aria-hidden="true"></i>
+                Ver pedido (<span id="floating-cart-count">0</span>)
+            </span>
+            <span class="tabular" id="floating-cart-total">R$ 0,00</span>
+        </button>
+    </div>
 
+    <!-- ======================= DRAWER DE PEDIDO ======================= -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="drawer-header">
+            <h3 id="drawer-title">Seu pedido</h3>
+            <button type="button" class="drawer-close" id="close-cart-btn" aria-label="Fechar sacola">
+                <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="drawer-body" id="drawer-body">
+            <div id="cart-items-container"></div>
+
+            <div id="cart-options" style="display:none;flex-direction:column;gap:14px;">
+                <div>
+                    <span class="field-label">Como prefere receber?</span>
+                    <div class="delivery-toggle" role="group" aria-label="Tipo de pedido">
+                        <button type="button" class="delivery-option is-active" data-mode="Entrega">Entrega</button>
+                        <button type="button" class="delivery-option" data-mode="Retirada">Retirada</button>
+                    </div>
+                </div>
+
+                <div id="drawer-cep-wrapper">
+                    <label for="drawer-cep" class="field-label">CEP para entrega</label>
+                    <input type="text" id="drawer-cep" class="field-input tabular" placeholder="01000-000" maxlength="9" inputmode="numeric">
+                </div>
+
+                <div>
+                    <label for="drawer-notes" class="field-label">Observações (opcional)</label>
+                    <textarea id="drawer-notes" class="field-textarea" placeholder="Ex.: sem cebola, troco para R$ 100..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-total-row">
+                <span>Subtotal</span>
+                <span class="tabular" id="drawer-total">R$ 0,00</span>
+            </div>
+            <a href="#"
+               id="checkout-whatsapp-btn"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary"
+               style="width:100%;">
+                <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
+                Finalizar pedido no WhatsApp
+            </a>
+        </div>
+    </aside>
+
+    <!-- Toast de feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ======================= JAVASCRIPT ======================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const WHATSAPP_NUMBER = '5599999999999';
+            const ADDRESS_TEXT = 'Rua das Pizzas, 123 – Centro, São Paulo/SP – CEP 01000-000';
 
-            // --- Funcionalidade do Menu Hamburger ---
+            // Estado da sacola
+            const state = {
+                items: [],
+                mode: 'Entrega',
+                cep: ''
+            };
+
+            const formatBRL = (value) =>
+                value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            const maskCEP = (value) => {
+                const digits = value.replace(/\D/g, '').slice(0, 8);
+                if (digits.length > 5) {
+                    return `${digits.slice(0, 5)}-${digits.slice(5)}`;
+                }
+                return digits;
+            };
+
+            // Toast sutil
+            const toastEl = document.getElementById('toast');
+            let toastTimer = null;
+            const showToast = (msg) => {
+                toastEl.textContent = msg;
+                toastEl.classList.add('is-visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2400);
+            };
+
+            // --- Menu Mobile ---
             const hamburgerBtn = document.getElementById('hamburger-btn');
             const navLinks = document.getElementById('nav-links');
-            const navLinkItems = document.querySelectorAll('.nav-link');
             const hamburgerIcon = hamburgerBtn.querySelector('i');
 
+            const closeMobileMenu = () => {
+                navLinks.classList.remove('is-active');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+                hamburgerIcon.className = 'ph ph-list';
+                document.body.style.overflow = '';
+            };
+
             hamburgerBtn.addEventListener('click', () => {
-                navLinks.classList.toggle('is-active');
-                
-                // Alterna o ícone
-                if (navLinks.classList.contains('is-active')) {
-                    hamburgerIcon.className = 'ph ph-x';
-                    // Trava o scroll do body quando o menu está aberto
-                    document.body.style.overflow = 'hidden';
+                const isOpen = navLinks.classList.toggle('is-active');
+                hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+                hamburgerIcon.className = isOpen ? 'ph ph-x' : 'ph ph-list';
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            });
+
+            navLinks.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            // --- Consulta de CEP ---
+            const cepInput = document.getElementById('cep-input');
+            const drawerCepInput = document.getElementById('drawer-cep');
+            const cepForm = document.getElementById('cep-form');
+            const cepFeedback = document.getElementById('cep-feedback');
+
+            cepInput.addEventListener('input', (e) => {
+                e.target.value = maskCEP(e.target.value);
+            });
+
+            drawerCepInput.addEventListener('input', (e) => {
+                const masked = maskCEP(e.target.value);
+                e.target.value = masked;
+                state.cep = masked;
+                updateWhatsAppLink();
+            });
+
+            cepForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const raw = cepInput.value.replace(/\D/g, '');
+                if (raw.length !== 8) {
+                    cepFeedback.className = 'cep-feedback is-visible is-info';
+                    cepFeedback.innerHTML = '<span>Digite um CEP válido com 8 números (ex.: <strong>01000-000</strong>).</span>';
+                    return;
+                }
+
+                const masked = maskCEP(raw);
+                state.cep = masked;
+                drawerCepInput.value = masked;
+                const isSPCenter = raw.startsWith('01');
+                const waText = encodeURIComponent(`Olá! Gostaria de verificar a entrega e fazer um pedido para o CEP ${masked}.`);
+
+                if (isSPCenter) {
+                    cepFeedback.className = 'cep-feedback is-visible is-ok';
+                    cepFeedback.innerHTML = `
+                        <span><strong>Boa notícia!</strong> Atendemos a região do CEP ${masked} (São Paulo/Centro).</span>
+                        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="min-height:40px;padding:8px 16px;font-size:0.86rem;">
+                            Pedir para este CEP
+                        </a>
+                    `;
                 } else {
-                    hamburgerIcon.className = 'ph ph-list';
-                    document.body.style.overflow = 'auto';
+                    cepFeedback.className = 'cep-feedback is-visible is-info';
+                    cepFeedback.innerHTML = `
+                        <span>CEP <strong>${masked}</strong> fora da faixa principal do Centro — confirme a disponibilidade direto no WhatsApp.</span>
+                        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="min-height:40px;padding:8px 16px;font-size:0.86rem;">
+                            Confirmar no WhatsApp
+                        </a>
+                    `;
+                }
+                updateWhatsAppLink();
+            });
+
+            // --- Copiar endereço ---
+            const copyAddressBtn = document.getElementById('copy-address-btn');
+            copyAddressBtn.addEventListener('click', () => {
+                try {
+                    const temp = document.createElement('textarea');
+                    temp.value = ADDRESS_TEXT;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast('Endereço copiado!');
+                } catch (err) {
+                    showToast('Não foi possível copiar automaticamente.');
                 }
             });
 
-            // Fecha o menu ao clicar em um link
-            navLinkItems.forEach(link => {
-                link.addEventListener('click', () => {
-                    if (navLinks.classList.contains('is-active')) {
-                        navLinks.classList.remove('is-active');
-                        hamburgerIcon.className = 'ph ph-list';
-                        document.body.style.overflow = 'auto';
-                    }
+            // --- Sacola / Drawer ---
+            const cartDrawer = document.getElementById('cart-drawer');
+            const drawerBackdrop = document.getElementById('drawer-backdrop');
+            const closeCartBtn = document.getElementById('close-cart-btn');
+            const openCartHeader = document.getElementById('open-cart-header');
+            const openCartFloating = document.getElementById('open-cart-floating');
+            const floatingCart = document.getElementById('floating-cart');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartOptions = document.getElementById('cart-options');
+            const headerCartCount = document.getElementById('header-cart-count');
+            const floatingCartCount = document.getElementById('floating-cart-count');
+            const floatingCartTotal = document.getElementById('floating-cart-total');
+            const drawerTotal = document.getElementById('drawer-total');
+            const drawerNotes = document.getElementById('drawer-notes');
+            const drawerCepWrapper = document.getElementById('drawer-cep-wrapper');
+            const checkoutWhatsappBtn = document.getElementById('checkout-whatsapp-btn');
+
+            const openCart = () => {
+                cartDrawer.classList.add('is-open');
+                drawerBackdrop.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeCart = () => {
+                cartDrawer.classList.remove('is-open');
+                drawerBackdrop.classList.remove('is-open');
+                document.body.style.overflow = '';
+            };
+
+            openCartHeader.addEventListener('click', openCart);
+            openCartFloating.addEventListener('click', openCart);
+            closeCartBtn.addEventListener('click', closeCart);
+            drawerBackdrop.addEventListener('click', closeCart);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && cartDrawer.classList.contains('is-open')) {
+                    closeCart();
+                }
+            });
+
+            // Alternar Entrega / Retirada
+            document.querySelectorAll('.delivery-option').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.delivery-option').forEach((b) => b.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+                    state.mode = btn.dataset.mode;
+                    drawerCepWrapper.style.display = state.mode === 'Entrega' ? 'block' : 'none';
+                    updateWhatsAppLink();
                 });
             });
 
-            // --- Animação de Scroll (Fade-in) ---
-            const fadeElements = document.querySelectorAll('.fade-in');
+            drawerNotes.addEventListener('input', updateWhatsAppLink);
 
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, {
-                    threshold: 0.1 // Ativa quando 10% do elemento está visível
-                });
-
-                fadeElements.forEach(el => {
-                    observer.observe(el);
-                });
-            } else {
-                // Fallback para navegadores antigos: mostra tudo de uma vez
-                fadeElements.forEach(el => {
-                    el.classList.add('is-visible');
-                });
+            function getTotals() {
+                return state.items.reduce(
+                    (acc, item) => {
+                        acc.count += item.qty;
+                        acc.total += item.qty * item.price;
+                        return acc;
+                    },
+                    { count: 0, total: 0 }
+                );
             }
+
+            function updateWhatsAppLink() {
+                const { count, total } = getTotals();
+                if (count === 0) {
+                    checkoutWhatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá! Gostaria de fazer um pedido.')}`;
+                    return;
+                }
+
+                const lines = ['Olá! Gostaria de fazer o seguinte pedido na *Pizzaria Tradizione*:', ''];
+                state.items.forEach((item) => {
+                    lines.push(`• ${item.qty}x ${item.name} — ${formatBRL(item.qty * item.price)}`);
+                });
+                lines.push('');
+                lines.push(`*Subtotal:* ${formatBRL(total)}`);
+                lines.push(`*Recebimento:* ${state.mode}`);
+                if (state.mode === 'Entrega' && state.cep) {
+                    lines.push(`*CEP:* ${state.cep}`);
+                }
+                const notes = drawerNotes.value.trim();
+                if (notes) {
+                    lines.push(`*Observações:* ${notes}`);
+                }
+
+                checkoutWhatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+            }
+
+            function renderCart() {
+                const { count, total } = getTotals();
+                headerCartCount.textContent = String(count);
+                floatingCartCount.textContent = String(count);
+                floatingCartTotal.textContent = formatBRL(total);
+                drawerTotal.textContent = formatBRL(total);
+
+                floatingCart.classList.toggle('is-visible', count > 0);
+
+                if (count === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="drawer-empty">
+                            <i class="ph ph-pizza" style="font-size:2.4rem;color:var(--action);margin-bottom:8px;display:block;"></i>
+                            <p>Sua sacola ainda está vazia.</p>
+                            <p style="font-size:0.88rem;margin-top:4px;">Adicione pizzas ou bebidas do cardápio para montar seu pedido.</p>
+                        </div>
+                    `;
+                    cartOptions.style.display = 'none';
+                } else {
+                    cartItemsContainer.innerHTML = state.items
+                        .map(
+                            (item) => `
+                            <div class="cart-item">
+                                <div>
+                                    <div class="cart-item-title">${item.name}</div>
+                                    <div class="cart-item-price tabular">${formatBRL(item.price)} cada</div>
+                                </div>
+                                <div class="qty-control">
+                                    <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}" aria-label="Diminuir quantidade">−</button>
+                                    <span class="qty-value tabular">${item.qty}</span>
+                                    <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}" aria-label="Aumentar quantidade">+</button>
+                                </div>
+                            </div>
+                        `
+                        )
+                        .join('');
+                    cartOptions.style.display = 'flex';
+                }
+
+                updateWhatsAppLink();
+            }
+
+            cartItemsContainer.addEventListener('click', (e) => {
+                const btn = e.target.closest('.qty-btn');
+                if (!btn) return;
+                const { id, action } = btn.dataset;
+                const item = state.items.find((i) => i.id === id);
+                if (!item) return;
+
+                if (action === 'inc') {
+                    item.qty += 1;
+                } else if (action === 'dec') {
+                    item.qty -= 1;
+                    if (item.qty <= 0) {
+                        state.items = state.items.filter((i) => i.id !== id);
+                    }
+                }
+                renderCart();
+            });
+
+            document.querySelectorAll('.add-to-cart').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.id;
+                    const name = btn.dataset.name;
+                    const price = parseFloat(btn.dataset.price);
+                    const existing = state.items.find((i) => i.id === id);
+
+                    if (existing) {
+                        existing.qty += 1;
+                    } else {
+                        state.items.push({ id, name, price, qty: 1 });
+                    }
+                    renderCart();
+                    showToast(`${name} adicionado à sacola`);
+                });
+            });
+
+            // --- Animação de entrada (IntersectionObserver) ---
+            const revealEls = document.querySelectorAll('.reveal');
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (prefersReduced || !('IntersectionObserver' in window)) {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            } else {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.1 }
+                );
+                revealEls.forEach((el) => observer.observe(el));
+            }
+
+            renderCart();
         });
     </script>
-
 </body>
 </html>
